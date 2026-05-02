@@ -1,18 +1,14 @@
 <template>
   <div>
-    <h1>我是App</h1>
+    <router-view></router-view>
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  setup () {
-    
-
-    return {}
-  }
+<script lang="ts" setup>
+import { onMounted } from 'vue';
+import { reqLogin } from './api/user';
+onMounted(()=>{
+  reqLogin({username:'admin',password:'111111'})
 })
 </script>
 
